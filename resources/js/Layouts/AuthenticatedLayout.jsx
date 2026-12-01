@@ -25,7 +25,11 @@ export default function AuthenticatedLayout({ header, children }) {
                                             : '/'
                                     }
                                 >
-                                    <ApplicationLogo className="block h-9 w-auto fill-current text-gray-800" />
+                                    <img
+                                        src="/logo-wastrakarya.svg"
+                                        alt="Wastrakarya"
+                                        className="block h-9 w-auto"
+                                    />
                                 </Link>
                             </div>
 

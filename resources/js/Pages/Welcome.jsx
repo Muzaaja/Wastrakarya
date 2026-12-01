@@ -7,7 +7,7 @@ import DesignCard from '@/Components/Wastrakarya/DesignCard';
 import JendelaMakna, { MOTIF_PHOTO_MAP } from '@/Components/Wastrakarya/JendelaMakna';
 import SubscriptionModal from '@/Components/WastraCanvas/SubscriptionModal';
 import ToastNotification from '@/Components/WastraCanvas/ToastNotification';
-import { getJsonRequestHeaders, getRequestHeaders } from '@/Components/WastraCanvas/http';
+import { getCanvasPath, getJsonRequestHeaders, getRequestHeaders } from '@/Components/WastraCanvas/http';
 import useToast from '@/Components/WastraCanvas/hooks/useToast';
 import { BATIK_MOTIFS } from '@/Components/WastraCanvas/BatikMotifs';
 
@@ -705,7 +705,7 @@ export default function Welcome({ drawings = [], classrooms = [] }) {
                                         title={drawing.title || drawing.motif || 'Desain Wastrakarya'}
                                         lastEdited={drawing.updated_at ? `Diedit ${new Date(drawing.updated_at).toLocaleString('id-ID')}` : undefined}
                                         thumbnailUrl={drawing.data_url || null}
-                                        onClick={() => router.visit(`/canvas/${drawing.id}`)}
+                                        onClick={() => router.visit(getCanvasPath(drawing))}
                                         onRename={(newTitle) => handleRename(drawing.id, newTitle)}
                                         onDelete={() => setConfirmDelete({ id: drawing.id, title: drawing.title || drawing.motif || 'Desain Wastrakarya' })}
                                     />

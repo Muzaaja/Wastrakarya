@@ -133,6 +133,13 @@ class UserDrawing extends Model
         return $this->canUserCollaborate($user);
     }
 
+    public function canvasPath(): string
+    {
+        $slug = Str::slug($this->title ?: 'karya-tanpa-judul');
+
+        return '/canvas/'.$this->id.($slug !== '' ? '-'.$slug : '');
+    }
+
     public function ensureShareToken(): string
     {
         if (empty($this->share_token)) {

@@ -104,7 +104,7 @@ class ClassroomController extends Controller
             'share_token' => Str::random(32),
         ]);
 
-        return redirect()->route('canvas.show', ['drawing' => $drawing->id]);
+        return redirect($drawing->canvasPath());
     }
 
     public function destroy(Request $request, string $code): RedirectResponse

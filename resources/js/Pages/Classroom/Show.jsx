@@ -5,7 +5,7 @@ import Navbar from '@/Components/Wastrakarya/Navbar';
 import Footer from '@/Components/Wastrakarya/Footer';
 import DesignCard from '@/Components/Wastrakarya/DesignCard';
 import ToastNotification from '@/Components/WastraCanvas/ToastNotification';
-import { getJsonRequestHeaders, getRequestHeaders } from '@/Components/WastraCanvas/http';
+import { getCanvasPath, getJsonRequestHeaders, getRequestHeaders } from '@/Components/WastraCanvas/http';
 import useToast from '@/Components/WastraCanvas/hooks/useToast';
 
 export default function Show({ classroom, isAdmin, members = [], drawings = [] }) {
@@ -196,7 +196,7 @@ export default function Show({ classroom, isAdmin, members = [], drawings = [] }
                                             title={drawing.title || drawing.motif || 'Desain Kelas'}
                                             lastEdited={drawing.updated_at ? `Diedit ${new Date(drawing.updated_at).toLocaleString('id-ID')}` : undefined}
                                             thumbnailUrl={drawing.data_url || null}
-                                            onClick={() => router.visit(`/canvas/${drawing.id}`)}
+                                            onClick={() => router.visit(getCanvasPath(drawing))}
                                             onRename={canRename ? (newTitle) => handleRenameDrawing(drawing.id, newTitle) : undefined}
                                             onDelete={canDelete ? () => setConfirmDeleteDrawing({ id: drawing.id, title: drawing.title || drawing.motif || 'Desain Kelas' }) : undefined}
                                         />

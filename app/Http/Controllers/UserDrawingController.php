@@ -283,7 +283,7 @@ class UserDrawingController extends Controller
             'is_owner' => $drawing->isOwner($user),
             'share_type' => $drawing->share_type ?? UserDrawing::SHARE_PRIVATE,
             'share_token' => $drawing->share_token,
-            'share_url' => url('/canvas/'.$drawing->id),
+            'share_url' => url($drawing->canvasPath()),
             'owner' => [
                 'id' => $drawing->user->id,
                 'name' => $drawing->user->name,
@@ -449,7 +449,7 @@ class UserDrawingController extends Controller
             'wax_data_url' => $drawing->wax_data_url,
             'share_type' => $drawing->share_type ?? UserDrawing::SHARE_PRIVATE,
             'share_token' => $drawing->share_token,
-            'share_url' => url('/canvas/'.$drawing->id),
+            'share_url' => url($drawing->canvasPath()),
             'is_owner' => $drawing->isOwner($user),
             'owner' => $drawing->user ? [
                 'id' => $drawing->user->id,

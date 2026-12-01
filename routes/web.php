@@ -27,8 +27,12 @@ Route::get('/', function (Request $request) {
     ]);
 });
 
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
+Route::get('/dashboard', function (Request $request) {
+    if ($request->user()?->is_admin) {
+        return redirect()->route('admin.dashboard');
+    }
+
+    return redirect('/');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'verified', 'admin'])

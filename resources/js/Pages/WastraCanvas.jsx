@@ -33,6 +33,7 @@ import {
     shouldUseStoredDrawing,
 } from "@/Components/WastraCanvas/drawingStorage";
 import {
+    getCanvasPath,
     getJsonRequestHeaders,
     getRequestHeaders,
 } from "@/Components/WastraCanvas/http";
@@ -1362,7 +1363,7 @@ export default function WastraCanvas({
                 initialShareType={shareType}
                 shareUrl={
                     loadedDrawingId
-                        ? `${window.location.origin}/canvas/${loadedDrawingId}`
+                        ? `${window.location.origin}${getCanvasPath({ id: loadedDrawingId, title: projectTitle })}`
                         : ""
                 }
                 onShareUpdated={setShareType}

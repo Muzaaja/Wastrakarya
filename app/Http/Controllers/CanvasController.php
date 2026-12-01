@@ -46,7 +46,7 @@ class CanvasController extends Controller
                 'share_token' => Str::random(32),
             ]);
 
-            return redirect()->route('canvas.show', ['drawing' => $drawing->id]);
+            return redirect($drawing->canvasPath());
         }
 
         // Pengguna tamu tanpa ID kanvas
@@ -63,8 +63,15 @@ class CanvasController extends Controller
     {
         $user = $request->user();
 
-        $item = is_numeric($drawing)
-            ? UserDrawing::with(['user:id,name,email', 'collaborators.user:id,name,email'])->find($drawing)
+        $drawingId = null;
+        if (is_numeric($drawing)) {
+            $drawingId = (int) $drawing;
+        } elseif (preg_match('/^(\d+)-/', $drawing, $matches) === 1) {
+            $drawingId = (int) $matches[1];
+        }
+
+        $item = $drawingId !== null
+            ? UserDrawing::with(['user:id,name,email', 'collaborators.user:id,name,email'])->find($drawingId)
             : UserDrawing::with(['user:id,name,email', 'collaborators.user:id,name,email'])->where('share_token', $drawing)->first();
 
         if (! $item) {
@@ -97,7 +104,7 @@ class CanvasController extends Controller
             'updated_at' => $item->updated_at?->toISOString(),
             'share_type' => $item->share_type ?? UserDrawing::SHARE_PRIVATE,
             'share_token' => $item->share_token,
-            'share_url' => url('/canvas/'.$item->id),
+            'share_url' => url($item->canvasPath()),
             'is_owner' => $isOwner,
             'can_collaborate' => $canCollaborate,
             'owner' => $item->user ? [

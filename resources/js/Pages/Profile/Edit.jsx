@@ -1,3 +1,4 @@
+import Footer from '@/Components/Wastrakarya/Footer';
 import Navbar from '@/Components/Wastrakarya/Navbar';
 import SubscriptionModal from '@/Components/WastraCanvas/SubscriptionModal';
 import { Head, Link, usePage } from '@inertiajs/react';
@@ -241,12 +242,10 @@ export default function Edit({
                 onClose={() => setShowSubscriptionModal(false)}
             />
 
-            <footer className="w-full border-t border-white/10 px-6 md:px-14 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/45">
-                <p>© 2026 Wastrakarya. Studio Pembelajaran & Konservasi Digital Batik Nusantara.</p>
-                <Link href="/" className="text-primary hover:underline">
-                    Pusat bantuan
-                </Link>
-            </footer>
+            <div className="flex flex-col w-full bg-background">
+                <img src="/ombak.svg" alt="" />
+                <Footer />
+            </div>
         </div>
     );
 }

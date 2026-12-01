@@ -812,10 +812,10 @@ export default function Welcome({ drawings = [], classrooms = [] }) {
                     </div>
                 </section>
 
-                <footer className='w-full border-t border-white/10 px-6 md:px-14 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/45'>
-                    <p>© 2026 Wastrakarya. Studio Pembelajaran &amp; Konservasi Digital Batik Nusantara.</p>
-                    <p>Pelestarian Adiluhung Berbasis Teknologi Digital Atelier</p>
-                </footer>
+                <div className='flex flex-col w-full bg-background'>
+                    <img src="/ombak.svg" alt="" />
+                    <Footer />
+                </div>
 
                 {/* Modal Buat Kelas Baru */}
                 {isCreateModalOpen && (

@@ -4,9 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ config('app.name', 'Wastrakarya') }}</title>
-        <link rel="icon" type="image/svg+xml" href="/logo-wastrakarya.svg">
-        <link rel="alternate icon" href="/favicon.ico">
+        <title inertia>{{ config('app.name') && config('app.name') !== 'Laravel' ? config('app.name') : 'Wastrakarya' }}</title>
+        <link rel="icon" type="image/svg+xml" href="/logo-wastrakarya.svg?v=2">
+        <link rel="shortcut icon" type="image/svg+xml" href="/logo-wastrakarya.svg?v=2">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">

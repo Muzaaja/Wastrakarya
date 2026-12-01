@@ -10,11 +10,10 @@ configureEcho({
     broadcaster: 'reverb',
 });
 
-const envAppName = import.meta.env.VITE_APP_NAME;
-const appName = envAppName && envAppName !== 'Laravel' ? envAppName : 'Wastrakarya';
+const appName = 'Wastrakarya';
 
 createInertiaApp({
-    title: (title) => `${title} - ${appName}`,
+    title: (title) => (title ? `${title} - ${appName}` : appName),
     resolve: (name) =>
         resolvePageComponent(
             `./Pages/${name}.jsx`,

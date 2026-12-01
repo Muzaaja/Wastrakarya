@@ -18,9 +18,15 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): Response
     {
+        $user = $request->user();
+
         return Inertia::render('Profile/Edit', [
-            'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
+            'mustVerifyEmail' => $user instanceof MustVerifyEmail,
             'status' => session('status'),
+            'stats' => [
+                'drawings_count' => $user->drawings()->count(),
+                'classrooms_count' => $user->classrooms()->count(),
+            ],
         ]);
     }
 
@@ -45,8 +51,15 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        $request->merge([
+            'confirmation' => strtolower(trim((string) $request->input('confirmation'))),
+        ]);
+
         $request->validate([
-            'password' => ['required', 'current_password'],
+            'confirmation' => ['required', 'string', 'in:hapus akun'],
+        ], [
+            'confirmation.required' => 'Ketik "hapus akun" untuk mengonfirmasi penghapusan akun.',
+            'confirmation.in' => 'Teks konfirmasi harus bertuliskan "hapus akun".',
         ]);
 
         $user = $request->user();

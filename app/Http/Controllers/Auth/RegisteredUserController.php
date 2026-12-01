@@ -41,6 +41,8 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'is_subscribed' => true,
+            'subscription_expires_at' => now()->addMonth(),
         ]);
 
         event(new Registered($user));

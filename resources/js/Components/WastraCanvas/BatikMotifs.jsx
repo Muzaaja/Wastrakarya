@@ -90,6 +90,7 @@ export const BATIK_MOTIFS = [
         name: 'Truntum',
         origin: 'Surakarta',
         category: 'Semen / Bertabur',
+        isPremium: true,
         description: 'Diciptakan Kanjeng Ratu Kencana bermakna cinta yang tulus, bersemi kembali (tumaruntum), serta harapan yang abadi.',
         svgIcon: (
             <svg viewBox="0 0 64 64" className="w-12 h-12 stroke-[#CDB988] fill-none" strokeWidth="1.8">
@@ -119,6 +120,7 @@ export const BATIK_MOTIFS = [
         name: 'Sidomukti',
         origin: 'Surakarta',
         category: 'Keraton / Upacara',
+        isPremium: true,
         description: 'Simbol harapan agar pemakainya memperoleh kemuliaan, kemakmuran, dan kebahagiaan lahir batin secara berkelanjutan.',
         svgIcon: (
             <svg viewBox="0 0 64 64" className="w-12 h-12 stroke-[#CDB988] fill-none" strokeWidth="1.8">
@@ -139,6 +141,7 @@ export const BATIK_MOTIFS = [
         name: 'Nitik',
         origin: 'Yogyakarta',
         category: 'Anyaman / Nitik',
+        isPremium: true,
         description: 'Meniru teknik tenun patola dengan canting berbelah menghasilkan garis titik-titik (cecek) rapi yang mencerminkan ketelitian budi pekerti.',
         svgIcon: (
             <svg viewBox="0 0 64 64" className="w-12 h-12 stroke-[#CDB988] fill-none" strokeWidth="1.8">

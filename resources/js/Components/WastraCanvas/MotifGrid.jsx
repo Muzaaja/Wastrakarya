@@ -1,6 +1,7 @@
-import { Info } from "lucide-react";
+import { Crown, Info, Lock } from "lucide-react";
 
 export default function MotifGrid({
+    hasActiveSubscription = false,
     motifs,
     onOpenDetails,
     onSelect,
@@ -37,6 +38,27 @@ export default function MotifGrid({
                     <div className="w-14 h-14 rounded-lg bg-[#0E1E18] border border-[#182C24] flex items-center justify-center mb-2 relative overflow-hidden">
                         {motif.svgIcon}
                     </div>
+                    {motif.isPremium && (
+                        <span
+                            title={
+                                hasActiveSubscription
+                                    ? "Pola Premium (Aktif)"
+                                    : "Pola Premium — Memerlukan Subscription"
+                            }
+                            className={`absolute top-2 right-2 inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
+                                hasActiveSubscription
+                                    ? "bg-[#CDB988]/20 text-[#E2CEAB] border border-[#CDB988]/40"
+                                    : "bg-amber-500/15 text-amber-300 border border-amber-400/30"
+                            }`}
+                        >
+                            {hasActiveSubscription ? (
+                                <Crown size={9} />
+                            ) : (
+                                <Lock size={9} />
+                            )}
+                            <span>PRO</span>
+                        </span>
+                    )}
                     <span className="text-xs font-medium text-[#E2CEAB] text-center truncate w-full px-1">
                         {motif.name}
                     </span>

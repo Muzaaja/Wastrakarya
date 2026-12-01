@@ -1147,6 +1147,11 @@ export default function WastraCanvas({
     };
 
     const handleSelectMotif = (motif) => {
+        if (motif.isPremium && !hasActiveSubscription) {
+            setShowSubscriptionModal(true);
+            return;
+        }
+
         applyMotifSelection(motif.id, {
             broadcastChange: true,
             markUnsaved: true,
@@ -1311,6 +1316,7 @@ export default function WastraCanvas({
                 />
                 <MotifLibraryPanel
                     forceExpanded={tutorial.showTutorial}
+                    hasActiveSubscription={hasActiveSubscription}
                     motifs={BATIK_MOTIFS}
                     onOpenMotifDetails={setDetailMotifModal}
                     onSelectMotif={handleSelectMotif}

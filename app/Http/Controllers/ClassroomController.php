@@ -4,21 +4,31 @@ namespace App\Http\Controllers;
 
 use App\Models\Classroom;
 use App\Models\UserDrawing;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Inertia\Response;
 
 class ClassroomController extends Controller
 {
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
+        if (! $request->user()->hasActiveSubscription()) {
+            abort(403, 'Membuat ruang kelas baru memerlukan paket Subscription aktif.');
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
         ]);
 
+        do {
+            $code = strtoupper(Str::random(6));
+        } while (Classroom::where('code', $code)->exists());
+
         $classroom = Classroom::create([
             'user_id' => $request->user()->id,
             'name' => $validated['name'],
-            'code' => strtoupper(Str::random(6)),
+            'code' => $code,
         ]);
 
         $request->user()->classrooms()->attach($classroom->id);
@@ -26,7 +36,7 @@ class ClassroomController extends Controller
         return back()->with('success', 'Kelas berhasil dibuat!');
     }
 
-    public function join(Request $request)
+    public function join(Request $request): RedirectResponse
     {
         $request->validate([
             'code' => ['required', 'string'],
@@ -38,21 +48,19 @@ class ClassroomController extends Controller
             return back()->withErrors(['code' => 'Kode kelas tidak ditemukan']);
         }
 
-        $isAlreadyMember = $classroom->users()->where('users.id', $request->user()->id)->exists();
-
         $request->user()->classrooms()->syncWithoutDetaching([$classroom->id]);
 
         return back()->with('success', 'Berhasil bergabung ke kelas '.$classroom->name);
     }
 
-    public function show(Request $request, string $code)
+    public function show(Request $request, string $code): Response
     {
         $classroom = Classroom::with([
             'users:id,name,email',
             'owner:id,name',
             'drawings' => fn ($q) => $q->with('user:id,name')->latest(),
         ])
-            ->where('code', $code)
+            ->where('code', strtoupper(trim($code)))
             ->firstOrFail();
 
         $isMember = $classroom->users->contains('id', $request->user()->id);
@@ -71,9 +79,9 @@ class ClassroomController extends Controller
         ]);
     }
 
-    public function createDrawing(Request $request, string $code)
+    public function createDrawing(Request $request, string $code): RedirectResponse
     {
-        $classroom = Classroom::where('code', $code)->firstOrFail();
+        $classroom = Classroom::where('code', strtoupper(trim($code)))->firstOrFail();
 
         $isMember = $classroom->users->contains('id', $request->user()->id);
         if (! $isMember) {
@@ -99,11 +107,11 @@ class ClassroomController extends Controller
         return redirect()->route('canvas.show', ['drawing' => $drawing->id]);
     }
 
-    public function destroy(Request $request, string $code)
+    public function destroy(Request $request, string $code): RedirectResponse
     {
-        $classroom = Classroom::where('code', $code)->firstOrFail();
+        $classroom = Classroom::where('code', strtoupper(trim($code)))->firstOrFail();
 
-        if ($classroom->user_id != $request->user()->id) {
+        if ((int) $classroom->user_id !== (int) $request->user()->id) {
             abort(403, 'Hanya pembuat kelas yang dapat menghapus kelas ini.');
         }
 

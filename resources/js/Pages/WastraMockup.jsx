@@ -12,7 +12,9 @@ import {
     RectangleHorizontal,
     Shirt,
     Video,
+    Crown,
 } from "lucide-react";
+import SubscriptionModal from "@/Components/WastraCanvas/SubscriptionModal";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -170,6 +172,10 @@ export default function WastraMockup({
     // Auth user (shared secara global oleh middleware Inertia)
     const { auth } = usePage().props;
     const user = auth?.user ?? null;
+    const hasActiveSubscription = Boolean(
+        user?.has_active_subscription ?? user?.is_subscribed,
+    );
+    const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
 
     // Gunakan motif dan warna kain yang sama untuk model 3D dan kamera.
     useEffect(() => {
@@ -758,7 +764,13 @@ export default function WastraMockup({
                             key={mode}
                             type="button"
                             aria-pressed={mockupMode === mode}
-                            onClick={() => setMockupMode(mode)}
+                            onClick={() => {
+                                if (mode === "camera" && !hasActiveSubscription) {
+                                    setShowSubscriptionModal(true);
+                                    return;
+                                }
+                                setMockupMode(mode);
+                            }}
                             className={`flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-1.5 py-1 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5BD8A] sm:gap-2 sm:text-sm ${
                                 mockupMode === mode
                                     ? "bg-[#CDB988] text-[#0A1612]"
@@ -771,6 +783,9 @@ export default function WastraMockup({
                                 aria-hidden="true"
                             />
                             <span>{label}</span>
+                            {mode === "camera" && !hasActiveSubscription && (
+                                <Crown size={12} className="shrink-0 text-[#CDB988]" />
+                            )}
                         </button>
                     ))}
                 </div>
@@ -1087,6 +1102,11 @@ export default function WastraMockup({
                     </div>
                 </aside>
             </main>
+
+            <SubscriptionModal
+                isOpen={showSubscriptionModal}
+                onClose={() => setShowSubscriptionModal(false)}
+            />
         </div>
     );
 }

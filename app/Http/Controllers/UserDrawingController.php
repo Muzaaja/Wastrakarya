@@ -14,6 +14,11 @@ use Illuminate\Support\Str;
 
 class UserDrawingController extends Controller
 {
+    /**
+     * @var array<int, string>
+     */
+    protected const PREMIUM_MOTIFS = ['truntum', 'sidomukti', 'nitik'];
+
     public function index(): JsonResponse
     {
         $user = Auth::user();
@@ -80,11 +85,22 @@ class UserDrawingController extends Controller
             'share_type' => ['nullable', 'string', 'in:private,public,specific_users'],
         ])->validate();
 
+        $user = Auth::user();
+        if (
+            in_array($validated['motif'] ?? null, self::PREMIUM_MOTIFS, true)
+            && ! $user->hasActiveSubscription()
+        ) {
+            return response()->json([
+                'message' => 'Desain pola premium hanya tersedia untuk pengguna dengan paket Subscription aktif.',
+                'requires_subscription' => true,
+            ], 403);
+        }
+
         $validated['share_type'] = $validated['share_type'] ?? UserDrawing::SHARE_PRIVATE;
         $validated['tile_free_drawing'] = $validated['tile_free_drawing'] ?? false;
         $validated['share_token'] = Str::random(32);
 
-        $drawing = Auth::user()->drawings()->create($validated);
+        $drawing = $user->drawings()->create($validated);
 
         return response()->json($this->formatDrawingResponse($drawing), 201);
     }
@@ -126,8 +142,8 @@ class UserDrawingController extends Controller
         }
 
         $user = Auth::user();
-        if (! $drawing->canUserEdit($user)) {
-            return response()->json(['message' => 'Anda tidak memiliki izin untuk menyimpan perubahan pada kanvas ini.'], 403);
+        if (! $drawing->isOwner($user)) {
+            return response()->json(['message' => 'Hanya pemilik kanvas yang dapat menyimpan perubahan.'], 403);
         }
 
         $rules = [
@@ -144,6 +160,16 @@ class UserDrawingController extends Controller
         ];
 
         $validated = Validator::make($request->all(), $rules)->validate();
+
+        if (
+            in_array($validated['motif'] ?? null, self::PREMIUM_MOTIFS, true)
+            && ! $user->hasActiveSubscription()
+        ) {
+            return response()->json([
+                'message' => 'Desain pola premium hanya tersedia untuk pengguna dengan paket Subscription aktif.',
+                'requires_subscription' => true,
+            ], 403);
+        }
 
         if (array_key_exists('data_url', $validated)) {
             $validated['pencil_data_url'] = $validated['pencil_data_url'] ?? null;

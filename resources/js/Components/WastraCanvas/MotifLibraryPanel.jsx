@@ -4,6 +4,7 @@ import MotifGrid from "./MotifGrid";
 
 export default function MotifLibraryPanel({
     forceExpanded,
+    hasActiveSubscription = false,
     motifs,
     onOpenMotifDetails,
     onSelectMotif,
@@ -103,6 +104,7 @@ export default function MotifLibraryPanel({
 
                     <div className="flex-1 overflow-y-auto pr-1">
                         <MotifGrid
+                            hasActiveSubscription={hasActiveSubscription}
                             motifs={motifs}
                             onOpenDetails={onOpenMotifDetails}
                             onSelect={onSelectMotif}

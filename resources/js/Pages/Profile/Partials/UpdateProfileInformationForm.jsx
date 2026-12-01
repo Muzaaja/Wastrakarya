@@ -3,7 +3,7 @@ import InputLabel from '@/Components/InputLabel';
 import TextInput from '@/Components/TextInput';
 import { Transition } from '@headlessui/react';
 import { Link, useForm, usePage } from '@inertiajs/react';
-import { Save } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 export default function UpdateProfileInformation({
     mustVerifyEmail,
@@ -20,92 +20,107 @@ export default function UpdateProfileInformation({
 
     const submit = (e) => {
         e.preventDefault();
-        patch(route('profile.update'));
+        patch(route('profile.update'), { preserveScroll: true });
     };
 
     return (
         <section className={className}>
-            <header className="mb-6">
-                <h2 className="text-lg font-semibold text-white">Informasi Profil</h2>
-                <p className="mt-1 text-sm text-gray-400">
-                    Perbarui nama dan alamat email akun kamu.
+            <header className="pb-5 mb-6 border-b border-white/10">
+                <h2 className="font-heading text-2xl font-semibold text-white">
+                    Informasi profil
+                </h2>
+                <p className="mt-1 text-sm text-white/60">
+                    Informasi ini membantu Anda terhubung dengan sesama pegiat wastra.
                 </p>
             </header>
 
             <form onSubmit={submit} className="space-y-5">
-                <div>
-                    <InputLabel htmlFor="name" value="Nama" className="text-primary font-medium" />
-                    <TextInput
-                        id="name"
-                        className="mt-1 block w-full"
-                        value={data.name}
-                        onChange={(e) => setData('name', e.target.value)}
-                        required
-                        isFocused
-                        autoComplete="name"
-                        variant="underlined"
-                        placeholder="Nama lengkap kamu"
-                    />
-                    <InputError className="mt-2" message={errors.name} />
-                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <InputLabel
+                            htmlFor="name"
+                            value="Nama lengkap"
+                            className="text-xs font-medium text-white/80 mb-2"
+                        />
+                        <TextInput
+                            id="name"
+                            value={data.name}
+                            onChange={(e) => setData('name', e.target.value)}
+                            required
+                            isFocused
+                            autoComplete="name"
+                            variant="atelier"
+                            placeholder="Nama lengkap Anda"
+                        />
+                        <InputError className="mt-2" message={errors.name} />
+                    </div>
 
-                <div>
-                    <InputLabel htmlFor="email" value="Email" className="text-primary font-medium" />
-                    <TextInput
-                        id="email"
-                        type="email"
-                        className="mt-1 block w-full"
-                        value={data.email}
-                        onChange={(e) => setData('email', e.target.value)}
-                        required
-                        autoComplete="username"
-                        variant="underlined"
-                        placeholder="nama@email.com"
-                    />
-                    <InputError className="mt-2" message={errors.email} />
+                    <div>
+                        <InputLabel
+                            htmlFor="email"
+                            value="Alamat email"
+                            className="text-xs font-medium text-white/80 mb-2"
+                        />
+                        <TextInput
+                            id="email"
+                            type="email"
+                            value={data.email}
+                            onChange={(e) => setData('email', e.target.value)}
+                            required
+                            autoComplete="username"
+                            variant="atelier"
+                            placeholder="nama@email.com"
+                        />
+                        <InputError className="mt-2" message={errors.email} />
+                    </div>
                 </div>
 
                 {mustVerifyEmail && user.email_verified_at === null && (
-                    <div>
-                        <p className="mt-2 text-sm text-yellow-400">
-                            Email kamu belum terverifikasi.{' '}
-                            <Link
-                                href={route('verification.send')}
-                                method="post"
-                                as="button"
-                                className="underline hover:text-primary transition-colors"
-                            >
-                                Kirim ulang email verifikasi.
-                            </Link>
-                        </p>
-
+                    <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-4 text-sm text-amber-200">
+                        Email Anda belum terverifikasi.{' '}
+                        <Link
+                            href={route('verification.send')}
+                            method="post"
+                            as="button"
+                            className="font-semibold underline hover:text-primary transition-colors"
+                        >
+                            Kirim ulang email verifikasi.
+                        </Link>
                         {status === 'verification-link-sent' && (
-                            <div className="mt-2 text-sm font-medium text-green-400">
-                                Link verifikasi baru sudah dikirim ke email kamu.
-                            </div>
+                            <p className="mt-2 text-xs font-medium text-emerald-300">
+                                Tautan verifikasi baru telah dikirim ke email Anda.
+                            </p>
                         )}
                     </div>
                 )}
 
-                <div className="flex items-center gap-4 pt-2">
-                    <button
-                        type="submit"
-                        disabled={processing}
-                        className="flex items-center gap-2 bg-primary text-background hover:bg-transparent border-2 border-primary hover:text-primary px-5 py-2.5 rounded-[12px] font-semibold transition-all duration-200 disabled:opacity-50"
-                    >
-                        <Save size={16} />
-                        Simpan
-                    </button>
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p className="text-xs text-white/45">
+                        Lengkapi profil untuk saling mengenal di ruang kelas.
+                    </p>
 
-                    <Transition
-                        show={recentlySuccessful}
-                        enter="transition ease-in-out"
-                        enterFrom="opacity-0"
-                        leave="transition ease-in-out"
-                        leaveTo="opacity-0"
-                    >
-                        <p className="text-sm text-green-400">Tersimpan!</p>
-                    </Transition>
+                    <div className="flex items-center gap-3">
+                        <Transition
+                            show={recentlySuccessful}
+                            enter="transition ease-in-out"
+                            enterFrom="opacity-0"
+                            leave="transition ease-in-out"
+                            leaveTo="opacity-0"
+                        >
+                            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300">
+                                <Check size={14} />
+                                Tersimpan
+                            </span>
+                        </Transition>
+
+                        <button
+                            type="submit"
+                            disabled={processing}
+                            className="rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-[#071612] hover:bg-primary-hover transition-colors disabled:opacity-60"
+                        >
+                            {processing ? 'Menyimpan...' : 'Simpan perubahan'}
+                        </button>
+                    </div>
                 </div>
             </form>
         </section>

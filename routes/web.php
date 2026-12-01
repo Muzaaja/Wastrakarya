@@ -46,7 +46,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::post('/classrooms', [ClassroomController::class, 'store'])->name('classrooms.store');
-    Route::post('/classrooms/join', [ClassroomController::class, 'join'])->name('classrooms.join');
+    Route::post('/classrooms/join', [ClassroomController::class, 'join'])
+        ->middleware('throttle:10,1')
+        ->name('classrooms.join');
     Route::get('/classroom/{code}', [ClassroomController::class, 'show'])->name('classroom.show');
     Route::delete('/classroom/{code}', [ClassroomController::class, 'destroy'])->name('classroom.destroy');
     Route::post('/classroom/{code}/drawings', [ClassroomController::class, 'createDrawing'])->name('classroom.drawings.store');

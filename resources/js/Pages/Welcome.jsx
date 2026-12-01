@@ -241,8 +241,8 @@ export default function Welcome({ drawings = [], classrooms = [] }) {
                             <span className='text-white'>Setiap Goresan</span> Punya Makna.
                         </h1>
 
-                        <p className='text-white/60 text-xl max-lg:text-xl max-md:text-[15px] mb-4 z-10'>
-                            Platform digital pelestarian batik Nusantara — memadukan tradisi canting leluhur dengan kanvas kolaboratif masa depan.
+                        <p className='text-white/65 text-base sm:text-lg md:text-xl mb-3 sm:mb-4 z-10 leading-relaxed'>
+                            Belajar dan berkarya batik Nusantara secara digital, dari goresan canting tradisional hingga kanvas kolaboratif.
                         </p>
 
                         <div className='flex max-md:flex-col max-md:w-full max-md:gap-3 gap-6 z-10'>
@@ -271,8 +271,8 @@ export default function Welcome({ drawings = [], classrooms = [] }) {
                             <h2 className='font-heading font-bold text-5xl max-md:text-4xl text-primary'>
                                 Kreativitas Berakar Tradisi
                             </h2>
-                            <p className='text-white/60 text-lg text-end max-md:text-start max-w-[400px]'>
-                                Alat bantu yang dirancang untuk desainer, pendidik, dan pegiat wastra masa kini.
+                            <p className='text-white/60 text-base sm:text-lg text-end max-md:text-start max-w-[400px]'>
+                                Dirancang untuk pelajar, guru, dan perajin batik masa kini.
                             </p>
                         </div>
 
@@ -426,7 +426,7 @@ export default function Welcome({ drawings = [], classrooms = [] }) {
                             DARI FILOSOFI MENJADI KARYA
                         </h2>
                         <p className='text-white/65 text-sm md:text-base max-w-xl leading-relaxed'>
-                            Dari pemahaman pakem sakral, penarikan malam panas, hingga aplikasi karya modern yang berdaya tahan.
+                            Mulai dari memahami filosofi pakem, menorehkan malam panas, hingga melihat hasil karya pada busana 3D.
                         </p>
 
                         <div className='mt-4 flex flex-wrap items-center justify-center gap-4 md:gap-8 text-xs font-semibold tracking-[0.2em] uppercase'>
@@ -808,7 +808,7 @@ export default function Welcome({ drawings = [], classrooms = [] }) {
                             “Goresan malam bukan sekadar garis, melainkan doa, napas, dan kesabaran adiluhung.”
                         </blockquote>
                         <p className='mt-2 text-xs text-primary/90 font-medium'>
-                            — Ki Danang Sutrisno, Empu Batik Surakarta
+                            Ki Danang Sutrisno, Empu Batik Surakarta
                         </p>
                     </div>
                 </section>

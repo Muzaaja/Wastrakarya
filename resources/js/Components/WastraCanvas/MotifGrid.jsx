@@ -43,7 +43,7 @@ export default function MotifGrid({
                             title={
                                 hasActiveSubscription
                                     ? "Pola Premium (Aktif)"
-                                    : "Pola Premium — Memerlukan Subscription"
+                                    : "Pola Premium (Khusus Subscription)"
                             }
                             className={`absolute top-2 right-2 inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
                                 hasActiveSubscription

@@ -10,7 +10,8 @@ configureEcho({
     broadcaster: 'reverb',
 });
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const envAppName = import.meta.env.VITE_APP_NAME;
+const appName = envAppName && envAppName !== 'Laravel' ? envAppName : 'Wastrakarya';
 
 createInertiaApp({
     title: (title) => `${title} - ${appName}`,

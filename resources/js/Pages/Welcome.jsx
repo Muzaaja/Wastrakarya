@@ -1,4 +1,4 @@
-import { Link, router, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { ArrowRight, Plus, ArrowDown, Eye, ChevronLeft, ChevronRight, Palette, GraduationCap, PenTool, Search, Crown, Check } from 'lucide-react';
 import { useState, useRef } from 'react';
 import Navbar from '@/Components/Wastrakarya/Navbar';
@@ -208,6 +208,7 @@ export default function Welcome({ drawings = [], classrooms = [] }) {
 
    return (
     <div className='flex flex-col bg-background w-full items-start overflow-x-hidden'>
+        <Head title="Beranda" />
         <ToastNotification message={toastMessage} type={toastType} />
         <SubscriptionModal
             isOpen={showSubscriptionModal}

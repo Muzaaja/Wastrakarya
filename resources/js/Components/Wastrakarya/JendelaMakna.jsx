@@ -78,7 +78,7 @@ export default function JendelaMakna({
             onClick={onClose}
         >
             <div
-                className="relative z-10 w-full max-w-4xl rounded-2xl border border-white/10 bg-[#081712] p-6 md:p-8 shadow-2xl"
+                className="relative z-10 w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-white/10 bg-[#081712] p-5 sm:p-6 md:p-8 shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}

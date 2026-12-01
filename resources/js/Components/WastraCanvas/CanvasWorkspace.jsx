@@ -16,7 +16,7 @@ export default function CanvasWorkspace({
     return (
         <main
             id="tour-canvas"
-            className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#182C24] bg-[#08140F] p-3 shadow-xl"
+            className="relative flex min-h-[56dvh] lg:min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#182C24] bg-[#08140F] p-2 sm:p-3 shadow-xl"
             onPointerDown={drawing.onContainerPointerDown}
             onPointerMove={drawing.onContainerPointerMove}
             onPointerUp={drawing.onContainerPointerUp}

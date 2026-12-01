@@ -185,7 +185,7 @@ export default function Show({ classroom, isAdmin, members = [], drawings = [] }
                         </div>
 
                         {drawings.length > 0 ? (
-                            <div className="grid gap-4 w-full grid-cols-3 max-xl:grid-cols-2 max-sm:grid-cols-1">
+                            <div className="grid gap-4 w-full grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
                                 {drawings.map((drawing) => {
                                     const canDelete = isAdmin || (auth?.user?.id && Number(drawing.user_id) === Number(auth.user.id));
                                     const canRename = isAdmin || (auth?.user?.id && Number(drawing.user_id) === Number(auth.user.id));

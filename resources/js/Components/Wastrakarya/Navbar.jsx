@@ -7,36 +7,36 @@ export default function Navbar() {
     const isLoggedIn = !!auth?.user;
 
     return (
-        <nav className="fixed top-0 left-0 w-full px-6 md:px-14 py-3.5 border-b border-white/10 bg-[#071612]/90 backdrop-blur-md flex justify-between items-center z-50">
+        <nav className="fixed top-0 left-0 w-full px-4 sm:px-6 md:px-14 py-3 border-b border-white/10 bg-[#071612]/90 backdrop-blur-md flex justify-between items-center z-50">
             {/* Logo */}
-            <Link href="/" className="flex gap-2.5 items-center group">
+            <Link href="/" className="flex gap-2 items-center group shrink-0">
                 <img
                     src="/logo-wastrakarya.svg"
                     alt="Wastrakarya Logo"
-                    className="size-9 object-contain transition-transform duration-300 group-hover:scale-105"
+                    className="size-8 sm:size-9 object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-                <span className="text-xl md:text-2xl font-heading font-semibold text-primary">
+                <span className="text-lg sm:text-xl md:text-2xl font-heading font-semibold text-primary">
                     Wastrakarya
                 </span>
             </Link>
 
-            <div className="flex gap-3 items-center">
+            <div className="flex gap-2 sm:gap-3 items-center">
                 {!isLoggedIn ? (
                     <>
                         <Link
                             href="/login"
-                            className="inline-flex items-center gap-2 font-sans bg-transparent text-white/80 hover:text-primary text-xs md:text-sm px-4 py-2 rounded-xl font-medium transition-colors duration-200"
+                            className="inline-flex items-center gap-1.5 font-sans bg-transparent text-white/80 hover:text-primary text-xs sm:text-sm px-2.5 sm:px-4 py-2 rounded-xl font-medium transition-colors duration-200"
                         >
                             <span>Masuk</span>
-                            <LogIn size={16} />
+                            <LogIn size={15} className="hidden sm:inline" />
                         </Link>
 
                         <Link
                             href="/register"
-                            className="inline-flex items-center gap-2 font-sans bg-primary text-[#071612] hover:bg-primary-hover text-xs md:text-sm px-5 py-2 rounded-xl font-semibold transition-colors duration-200"
+                            className="inline-flex items-center gap-1.5 font-sans bg-primary text-[#071612] hover:bg-primary-hover text-xs sm:text-sm px-3.5 sm:px-5 py-2 rounded-xl font-semibold transition-colors duration-200"
                         >
                             <span>Mulai Berkarya</span>
-                            <ArrowRight size={16} />
+                            <ArrowRight size={15} />
                         </Link>
                     </>
                 ) : (

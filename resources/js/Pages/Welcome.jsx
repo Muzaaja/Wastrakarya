@@ -224,7 +224,7 @@ export default function Welcome({ drawings = [], classrooms = [] }) {
         {!isLoggedIn ? (
             <>
                 {/* Hero Section */}
-                <section className='flex flex-col gap-5 min-h-screen items-start justify-end w-full max-lg:px-8 p-20 relative'>
+                <section className='flex flex-col gap-5 min-h-[92dvh] sm:min-h-screen items-start justify-end w-full px-5 pt-28 pb-14 sm:px-10 md:px-16 lg:p-20 relative'>
                     <img
                         src="/hero.webp"
                         alt="Hero Wastrakarya"
@@ -236,8 +236,8 @@ export default function Welcome({ drawings = [], classrooms = [] }) {
                     {/* <img src="megamendung.svg" alt="" className='size-[1000px] absolute -top-[200px] -left-[900px] z-0'/> */}
                     {/* <img src="megamendung.svg" alt="" className='size-[1000px] absolute -bottom-[200px] -right-[850px] z-0'/> */}
 
-                    <div className='flex flex-col gap-6 max-w-[600px]'>
-                        <h1 className='text-primary text-7xl max-lg:text-6xl max-md:text-[56px] leading-[80px] font-heading font-bold justify-center z-10'>
+                    <div className='flex flex-col gap-5 sm:gap-6 max-w-[600px]'>
+                        <h1 className='text-primary text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.12] font-heading font-bold justify-center z-10'>
                             <span className='text-white'>Setiap Goresan</span> Punya Makna.
                         </h1>
 
@@ -266,7 +266,7 @@ export default function Welcome({ drawings = [], classrooms = [] }) {
                 {/* Fitur-Fitur Wastrakarya */}
                 <section id="wastracanvas" className='w-full flex flex-col'>
                     <div className='h-px w-screen bg-primary/20'></div>
-                    <div className='flex flex-col gap-20 w-full p-20 max-md:px-6 max-md:py-16 items-center'>
+                    <div className='flex flex-col gap-12 lg:gap-20 w-full px-5 py-14 sm:px-10 md:px-16 lg:p-20 items-center'>
                         <div className='flex max-md:flex-col gap-4 justify-between items-end max-md:items-start w-full'>
                             <h2 className='font-heading font-bold text-5xl max-md:text-4xl text-primary'>
                                 Kreativitas Berakar Tradisi
@@ -318,7 +318,7 @@ export default function Welcome({ drawings = [], classrooms = [] }) {
 
                 <section id="jendela-makna" className='w-full flex flex-col'>
                     <div className='h-px w-screen bg-primary/20'></div>
-                    <div className='flex flex-col gap-20 w-full p-20 max-md:px-6 max-md:py-16 items-center'>
+                    <div className='flex flex-col gap-12 lg:gap-20 w-full px-5 py-14 sm:px-10 md:px-16 lg:p-20 items-center'>
                         <div className='flex flex-col gap-4 justify-between items-start w-full'>
                                 <span className='flex gap-5 font-semibold text-md text-primary tracking-widest items-center'>
                                     <div className='bg-primary p-1 w-fit h-fit rounded-xl'></div>

@@ -37,7 +37,9 @@ export default function MotifLibraryPanel({
             id="tour-motif"
             aria-label="Pakem Motif Batik"
             className={`flex shrink-0 flex-col rounded-2xl border border-[#182C24] bg-[#0A1712] shadow-lg transition-[width,padding] duration-200 motion-reduce:transition-none ${
-                isCollapsed ? "w-14 p-2" : "w-72 p-4"
+                isCollapsed
+                    ? "w-full lg:w-14 p-2"
+                    : "w-full lg:w-72 max-h-80 lg:max-h-none p-3 sm:p-4"
             }`}
         >
             {isCollapsed ? (

@@ -1258,7 +1258,7 @@ export default function WastraCanvas({
 
             <div
                 ref={toolPanelBoundsRef}
-                className="relative flex flex-1 gap-3 overflow-hidden p-3"
+                className="relative flex flex-1 flex-col lg:flex-row gap-3 overflow-y-auto lg:overflow-hidden p-2 sm:p-3"
             >
                 <CanvasWorkspace
                     canvas={{
